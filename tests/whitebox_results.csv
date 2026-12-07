@@ -1,0 +1,18 @@
+TC_ID,Method,Description,Expected,Actual,Status
+SD-TC1,scan_document,Valid input (success path),"Document created: DOC-0001, type=pdf, size=1200","Document created: DOC-0001, type=pdf, size=1200",PASS
+SD-TC2,scan_document,Empty file_name (C1=True),ScanError: File name and type are required.,ScanError: File name and type are required.,PASS
+SD-TC3,scan_document,"Empty file_type, valid name (C2=True)",ScanError: File name and type are required.,ScanError: File name and type are required.,PASS
+SD-TC4,scan_document,Unsupported file_type (C3=True),ScanError: Unsupported file type: exe,ScanError: Unsupported file type: exe,PASS
+SD-TC5,scan_document,"Size below minimum, 0KB (C4=True)",ScanError: File size 0KB out of allowed range.,ScanError: File size 0KB out of allowed range.,PASS
+SD-TC6,scan_document,"Size above maximum, 25000KB (C5=True)",ScanError: File size 25000KB out of allowed range.,ScanError: File size 25000KB out of allowed range.,PASS
+AD-TC1,add_document,Empty repository (0 loop iterations),True,True,PASS
+AD-TC2,add_document,"1 non-matching doc (1 loop iteration, no match)",True,True,PASS
+AD-TC3,add_document,"Same name, different type (C1=T, C2=F -> not duplicate)",True,True,PASS
+AD-TC4,add_document,"Same name AND type (C1=T, C2=T -> duplicate)",False,False,PASS
+AD-TC5,add_document,"Different name, same type (C1=F, C2=T -> not duplicate, MC/DC)",True,True,PASS
+AD-TC6,add_document,3 existing non-matching docs (many loop iterations),True,True,PASS
+RD-TC1,remove_expired_documents,"Empty repository, explicit reference_date (0 iterations)",0,0,PASS
+RD-TC2,remove_expired_documents,"Empty repository, reference_date=None (default branch)",0,0,PASS
+RD-TC3,remove_expired_documents,"1 doc older than retention (1 iteration, expired)",1,1,PASS
+RD-TC4,remove_expired_documents,"1 doc younger than retention (1 iteration, kept)","0, kept=1","0, kept=1",PASS
+RD-TC5,remove_expired_documents,"5 docs, mixed ages (many iterations, 3 expired/2 kept)","3, kept=2","3, kept=2",PASS
